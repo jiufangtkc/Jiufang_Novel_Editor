@@ -49,3 +49,18 @@ Desktop.ini
 !.agents/docs/
 !.agents/rules/
 !.agents/build/
+
+# 秘密與憑證（帳號、密碼、金鑰勿進倉庫）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+service-account*.json
+credentials*.json
+id_rsa
+id_ed25519
+*.kdbx
+*.keystore
