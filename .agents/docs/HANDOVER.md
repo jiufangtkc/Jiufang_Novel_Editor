@@ -1,6 +1,6 @@
 # 九方小說編輯器 — 交接文件
 
-> 最後更新：2026-11-06，完成 Phase 30「純本機 AI 語意校稿引擎與架構減法重構」全數階段（拔除除校稿外所有 AI 功能）及取消 Local LLM 小模型開發規則。
+> 最後更新：2026-12-03。秘密防護只補設定與文件，未改程式、存檔或資料結構。先前於 2026-11-06 完成 Phase 30「純本機 AI 語意校稿引擎與架構減法重構」全數階段（拔除除校稿外所有 AI 功能）及取消 Local LLM 小模型開發規則。
 
 ## 0. 專案交接守則 (CRITICAL RULES)
 
@@ -9,6 +9,7 @@
 3. **MVC 架構原則**：`views/` 保持純 UI、`controllers/` 處理業務邏輯、`services/` 專司資料存取。
 4. **遇錯即停**：如果測試未通過，請立即排查修復後再進入下一步。
 5. **打包檔案收納禁令**：所有建置與打包相關腳本（`build.bat`、`Jiufang_Novel_Editor.spec`、`setup.iss`）**一律存放在 .agents/build/**，**嚴禁複製或放置於專案根目錄**。
+6. **秘密與稿子禁止入庫**：這是公開倉庫。禁止把帳號、密碼、API 金鑰、token、憑證寫進程式碼、設定檔、測試或文件；一律用環境變數或本機不追蹤的設定檔，範例只放 `.env.example` 假值。作者的稿子與個人資料也不可進倉庫。細節見根目錄 `AGENTS.md` 與 `docs/secrets-guard.md`。
 
 ---
 
@@ -107,3 +108,4 @@
 - **下一個 Agent 的任務指引**：
   1. **Phase 30 全數完成**：目前專案已轉型為純本機 AI 語意校稿引擎，架構與測試均處於乾淨穩定狀態。
   2. 後續若有新功能需求或版本打包發布，請遵循 `.agents/rules/workspace_rules.md` 之 MVC 分層規範與 Release SOP 執行。
+  3. **2026-12-03：秘密防護只動設定與文件**：新增 `AGENTS.md`、`docs/secrets-guard.md`、`.env.example`、`.github/workflows/gitleaks.yml`，並補強 `.gitignore`、`.pre-commit-config.yaml` 與開工規則。未改程式、存檔格式或資料結構。用 gitleaks 8.30.1 掃過全部 git 歷史與目前檔案，沒有發現帳號或金鑰。不要為了這件事改寫歷史。

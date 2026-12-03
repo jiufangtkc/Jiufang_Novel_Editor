@@ -1,0 +1,52 @@
+# 只在拉取請求時掃描這次新增的提交。
+# 不在推上主線或排程時執行，也不重掃整段歷史，以節省 GitHub 分鐘數。
+# 使用 gitleaks 指令本身（MIT），不使用需要授權金鑰的 gitleaks-action。
+name: 秘密掃描
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitleaks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gitleaks:
+    name: 掃描本次改動
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITLEAKS_VERSION: "8.30.1"
+    steps:
+      - name: 取出本次拉取請求的程式碼
+        uses: actions/checkout@v7
+        with:
+          # 要比對基底提交，所以需要取得到那一筆；掃描範圍仍只限這次改動。
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: 安裝 gitleaks
+        run: |
+          set -euo pipefail
+          curl -sSL -o /tmp/gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo install -m 0755 /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: 只掃描這次改動
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          echo "掃描範圍：${BASE_SHA}..${HEAD_SHA}"
+          gitleaks git . \
+            --log-opts="${BASE_SHA}..${HEAD_SHA}" \
+            --redact \
+            --no-banner \
+            --no-color \
+            --exit-code 1

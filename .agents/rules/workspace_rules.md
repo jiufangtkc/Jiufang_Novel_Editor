@@ -29,6 +29,16 @@ trigger: always_on
 - 動到卡片系統前，先理解 `CardWidget` 的序列化路徑（Controller 的 `serialize_all_cards` / `deserialize_all_cards`）。
 - 動到主題或進度標記前，注意 `theme_manager.py` 中的 `THEME_COLORS` dict 與 `models.models.MARK_COLOR_MAP`。
 
+## 秘密、稿子與個人資料（公開倉庫）
+
+這是公開倉庫，GitHub 上任何人都能看到檔案與全部歷史。
+
+- 禁止把帳號、密碼、API 金鑰、token、憑證寫進程式碼、設定檔、測試或文件（含註解與提交說明）。
+- 需要時一律用環境變數，或本機且不被 Git 追蹤的設定檔。倉庫內的 `ai_settings.json` 只能維持空的金鑰欄位，不可填入真的金鑰。軟體實際把 AI 設定存在使用者電腦的 AppData，不要把那份本機檔案複製回倉庫。
+- 若要示範格式，範例只放 `.env.example`，而且只能放假值（例如 `changeme`）。禁止寫入看起來像真的金鑰。
+- 作者的小說正文、未發表稿、角色設定私稿，以及電話、住址、身分證件、私人帳號等個人資料，不可進倉庫。稿子留在本機的 `story/`、`Temp_doc/`、`Export/`，不要用 `git add -f` 強制加入。
+- 給非程式人員的安裝說明見 `docs/secrets-guard.md`。同一段規定亦寫在根目錄 `AGENTS.md`。
+
 ## 禁止事項
 
 - **不要**將 `services/` 中的 `DatabaseService` 改為直接操作 UI 元件。
